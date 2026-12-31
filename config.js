@@ -185,10 +185,7 @@ With love,
     ],
     // "{recipient}" is automatically replaced with recipientName
     signatureTemplate: "Made with love, especially for {recipient}.",
-    replayButtonText: "Replay the Surprise",
-    shareButtonText: "Share This Gift",
-    shareTitle: "A Little Surprise, Just For You 🎁",
-    shareText: "Someone sent a magical New Year 2027 surprise! Touch the gift to open it."
+    replayButtonText: "Replay the Surprise"
   },
 
   // --------------------------------------------------------------------------

@@ -82,7 +82,6 @@
       $("ending-signature").textContent = formatTemplate(cfg.ending.signatureTemplate);
     }
     if ($("replay-btn")) $("replay-btn").textContent = cfg.ending.replayButtonText;
-    if ($("share-btn")) $("share-btn").textContent = cfg.ending.shareButtonText;
   }
 
   // --------------------------------------------------------------------------
@@ -281,43 +280,6 @@
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   }
 
-  function showToast(message) {
-    const toast = $("share-toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    setTimeout(() => {
-      toast.hidden = true;
-    }, 3000);
-  }
-
-  async function shareGift() {
-    const shareData = {
-      title: cfg.ending.shareTitle || "A Little Surprise, Just For You 🎁",
-      text: cfg.ending.shareText || "Touch the gift to discover your New Year surprise!",
-      url: window.location.href
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Gift link copied! Share it on WhatsApp or anywhere.");
-        return;
-      } catch (_) {}
-    }
-
-    showToast("Copy the page URL from your browser address bar to share!");
-  }
-
   // --------------------------------------------------------------------------
   // Initialize All Modules
   // --------------------------------------------------------------------------
@@ -335,6 +297,5 @@
     });
 
     $("replay-btn")?.addEventListener("click", replaySurprise);
-    $("share-btn")?.addEventListener("click", shareGift);
   });
 })();
