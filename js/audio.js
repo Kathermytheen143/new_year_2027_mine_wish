@@ -2,9 +2,9 @@
  * ============================================================================
  * AUDIO MODULE — Background Music on First Interaction + SFX
  * ============================================================================
- * Plays the configured background music (assets/audio/background-music.mp3)
- * only after the visitor clicks, touches, or presses a key anywhere on the
- * website. Falls back to Web Audio API chimes if local SFX files are absent.
+ * Plays assets/audio/background-music.mp3 on the first valid user gesture
+ * (click, touchend, or keydown) so it works reliably on mobile & desktop.
+ * Falls back to Web Audio API chimes if local SFX files are absent.
  */
 
 window.GiftAudio = (function () {
@@ -37,6 +37,7 @@ window.GiftAudio = (function () {
     audio.loop = true;
     audio.volume = cfg.musicVolume ?? 0.35;
     audio.preload = "auto";
+    audio.playsInline = true;
 
     audio.addEventListener("canplaythrough", () => {
       musicAvailable = true;
@@ -123,22 +124,34 @@ window.GiftAudio = (function () {
     }
   }
 
+  function removeInteractionListeners() {
+    document.removeEventListener("touchend", handleFirstInteraction, true);
+    document.removeEventListener("click", handleFirstInteraction, true);
+    document.removeEventListener("keydown", handleFirstInteraction, true);
+  }
+
   function enable() {
     isEnabled = true;
     ensureContext();
     initMusicElement();
     if (musicEl) {
-      musicEl
-        .play()
-        .then(() => {
-          musicAvailable = true;
-          stopAmbientPad();
-        })
-        .catch(() => {
-          if (!musicAvailable) startAmbientPad();
-        });
+      const playPromise = musicEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            hasUnlocked = true;
+            musicAvailable = true;
+            stopAmbientPad();
+            removeInteractionListeners();
+          })
+          .catch(() => {
+            // Keep listeners active if blocked by browser policy so next tap succeeds
+          });
+      }
     } else {
+      hasUnlocked = true;
       startAmbientPad();
+      removeInteractionListeners();
     }
     updateUI();
   }
@@ -162,17 +175,13 @@ window.GiftAudio = (function () {
   }
 
   function handleFirstInteraction() {
-    if (hasUnlocked) return;
-    hasUnlocked = true;
+    if (hasUnlocked && musicEl && !musicEl.paused) return;
     enable();
-    document.removeEventListener("pointerdown", handleFirstInteraction, true);
-    document.removeEventListener("click", handleFirstInteraction, true);
-    document.removeEventListener("keydown", handleFirstInteraction, true);
   }
 
-  // Start background music on the very first click/touch/key anywhere on the site
+  // Start background music on the first valid user gesture (touchend / click / keydown)
   initMusicElement();
-  document.addEventListener("pointerdown", handleFirstInteraction, true);
+  document.addEventListener("touchend", handleFirstInteraction, true);
   document.addEventListener("click", handleFirstInteraction, true);
   document.addEventListener("keydown", handleFirstInteraction, true);
 
