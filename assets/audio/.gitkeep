@@ -1,0 +1,2 @@
+# Place optional local audio files here (e.g., background-music.mp3, tap.mp3, open.mp3, celebration.mp3, envelope.mp3).
+# If no audio files are present, the built-in Web Audio API synthesizer provides gentle magical sound effects automatically.

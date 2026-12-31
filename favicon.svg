@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170B36"/>
+      <stop offset="100%" stop-color="#080816"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5FA"/>
+      <stop offset="40%" stop-color="#F4CF79"/>
+      <stop offset="100%" stop-color="#C99B3B"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#663399"/>
+      <stop offset="100%" stop-color="#2D1259"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Box base -->
+  <rect x="14" y="28" width="36" height="24" rx="3" fill="url(#box)" stroke="#F4CF79" stroke-width="1.5"/>
+  <!-- Box lid -->
+  <rect x="11" y="21" width="42" height="9" rx="2.5" fill="#7B42B3" stroke="#F4CF79" stroke-width="1.5"/>
+  <!-- Vertical ribbon -->
+  <rect x="29" y="21" width="6" height="31" fill="url(#gold)"/>
+  <!-- Bow loops -->
+  <path d="M32 21 C24 11, 16 16, 22 21 Z" fill="url(#gold)"/>
+  <path d="M32 21 C40 11, 48 16, 42 21 Z" fill="url(#gold)"/>
+  <circle cx="32" cy="21" r="3" fill="#FFF5FA"/>
+  <!-- Sparkle -->
+  <path d="M51 11 L52.5 14.5 L56 16 L52.5 17.5 L51 21 L49.5 17.5 L46 16 L49.5 14.5 Z" fill="#F4CF79"/>
+</svg>

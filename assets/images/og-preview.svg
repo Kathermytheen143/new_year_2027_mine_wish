@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="ogBg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#3B1A6E"/>
+      <stop offset="55%" stop-color="#170B36"/>
+      <stop offset="100%" stop-color="#080816"/>
+    </radialGradient>
+    <linearGradient id="ogGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5FA"/>
+      <stop offset="50%" stop-color="#F4CF79"/>
+      <stop offset="100%" stop-color="#C99B3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <circle cx="600" cy="280" r="210" fill="#F4CF79" opacity="0.12"/>
+  <rect x="520" y="200" width="160" height="120" rx="12" fill="#663399" stroke="#F4CF79" stroke-width="4"/>
+  <rect x="505" y="170" width="190" height="40" rx="10" fill="#7D43B8" stroke="#F4CF79" stroke-width="4"/>
+  <rect x="585" y="170" width="30" height="150" fill="url(#ogGold)"/>
+  <path d="M600 170 C560 125, 520 148, 552 170 Z" fill="url(#ogGold)"/>
+  <path d="M600 170 C640 125, 680 148, 648 170 Z" fill="url(#ogGold)"/>
+  <text x="600" y="410" text-anchor="middle" fill="#FFF5FA" font-family="Georgia, serif" font-size="48" font-weight="bold">A Little Surprise, Just For You</text>
+  <text x="600" y="468" text-anchor="middle" fill="#F29BC2" font-family="Georgia, serif" font-size="26">Touch the gift to discover what's waiting inside</text>
+</svg>

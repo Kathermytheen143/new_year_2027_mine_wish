@@ -1,0 +1,78 @@
+/* ============================================================================
+   RESPONSIVE STYLES — Mobile-First Optimization
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --box-size: 142px;
+    --box-half: 71px;
+    --lid-height: 32px;
+  }
+
+  .section {
+    padding: 58px 16px;
+  }
+
+  .gift-stage {
+    width: 260px;
+    height: 250px;
+  }
+
+  .gift-spotlight {
+    width: 230px;
+    height: 230px;
+  }
+
+  .magic-ring.ring-1 { width: 188px; height: 188px; }
+  .magic-ring.ring-2 { width: 222px; height: 222px; }
+  .magic-ring.ring-3 { width: 254px; height: 254px; }
+
+  .celebration-content,
+  .ending-card {
+    padding: 36px 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    gap: 24px;
+  }
+
+  .memory-card img {
+    height: auto;
+    max-height: 360px;
+  }
+
+  .mini-gifts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .audio-toggle .audio-label {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .ending-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ending-actions .btn-gold,
+  .ending-actions .btn-outline {
+    width: 100%;
+  }
+}
+
+@media (max-height: 640px) and (orientation: landscape) {
+  .welcome-section {
+    padding-top: 48px;
+    padding-bottom: 24px;
+  }
+
+  .gift-stage {
+    transform: scale(0.84);
+    margin: 4px 0;
+  }
+}

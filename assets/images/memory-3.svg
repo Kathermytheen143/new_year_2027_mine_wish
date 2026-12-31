@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="warm3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170B36"/>
+      <stop offset="50%" stop-color="#4A1E6B"/>
+      <stop offset="100%" stop-color="#8A3B7A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#warm3)"/>
+  <circle cx="400" cy="280" r="140" fill="#F4CF79" opacity="0.16"/>
+  <circle cx="400" cy="280" r="90" fill="#F29BC2" opacity="0.22"/>
+  <path d="M350 320 C350 280, 450 280, 450 320 L438 385 C438 402, 362 402, 362 385 Z" fill="#FFF5FA" opacity="0.9"/>
+  <path d="M446 332 C475 332, 475 370, 443 370" fill="none" stroke="#FFF5FA" stroke-width="8" stroke-linecap="round"/>
+  <path d="M385 255 Q375 235 390 218 M412 250 Q422 230 408 210" fill="none" stroke="#F4CF79" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <text x="400" y="545" text-anchor="middle" fill="#F4CF79" font-family="Georgia, serif" font-size="22" opacity="0.85">Memory 03 • Replace with your photo</text>
+</svg>

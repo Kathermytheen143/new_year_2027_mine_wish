@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="rose5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#170B36"/>
+      <stop offset="100%" stop-color="#531F4F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#rose5)"/>
+  <circle cx="400" cy="270" r="130" fill="#F29BC2" opacity="0.16"/>
+  <path d="M400 355 C330 305, 290 255, 325 215 C355 182, 392 208, 400 228 C408 208, 445 182, 475 215 C510 255, 470 305, 400 355 Z" fill="#F29BC2" opacity="0.9"/>
+  <path d="M400 330 C355 295, 330 260, 352 235 C372 214, 395 232, 400 245 C405 232, 428 214, 448 235 C470 260, 445 295, 400 330 Z" fill="#FFF5FA" opacity="0.5"/>
+  <text x="400" y="545" text-anchor="middle" fill="#F29BC2" font-family="Georgia, serif" font-size="22" opacity="0.85">Memory 05 • Replace with your photo</text>
+</svg>
