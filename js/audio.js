@@ -124,6 +124,12 @@ window.GiftAudio = (function () {
     }
   }
 
+  function attachInteractionListeners() {
+    document.addEventListener("touchend", handleFirstInteraction, true);
+    document.addEventListener("click", handleFirstInteraction, true);
+    document.addEventListener("keydown", handleFirstInteraction, true);
+  }
+
   function removeInteractionListeners() {
     document.removeEventListener("touchend", handleFirstInteraction, true);
     document.removeEventListener("click", handleFirstInteraction, true);
@@ -131,6 +137,7 @@ window.GiftAudio = (function () {
   }
 
   function enable() {
+    if (document.hidden) return;
     isEnabled = true;
     ensureContext();
     initMusicElement();
@@ -165,6 +172,32 @@ window.GiftAudio = (function () {
     updateUI();
   }
 
+  function pauseForBackground() {
+    if (musicEl && !musicEl.paused) {
+      musicEl.pause();
+    }
+    stopAmbientPad();
+    if (audioCtx && audioCtx.state === "running") {
+      audioCtx.suspend().catch(() => {});
+    }
+  }
+
+  function resumeFromBackground() {
+    if (!isEnabled || document.hidden) return;
+    ensureContext();
+    if (musicEl) {
+      const playPromise = musicEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.catch(() => {
+          // If browser blocks auto-resume without gesture, next tap will resume
+          attachInteractionListeners();
+        });
+      }
+    } else {
+      startAmbientPad();
+    }
+  }
+
   function toggle() {
     if (isEnabled) {
       disable();
@@ -181,9 +214,22 @@ window.GiftAudio = (function () {
 
   // Start background music on the first valid user gesture (touchend / click / keydown)
   initMusicElement();
-  document.addEventListener("touchend", handleFirstInteraction, true);
-  document.addEventListener("click", handleFirstInteraction, true);
-  document.addEventListener("keydown", handleFirstInteraction, true);
+  attachInteractionListeners();
+
+  // Pause audio whenever the user leaves the page/tab, switches apps, or locks screen
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      pauseForBackground();
+    } else {
+      resumeFromBackground();
+    }
+  });
+  window.addEventListener("pagehide", pauseForBackground);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted || !document.hidden) {
+      resumeFromBackground();
+    }
+  });
 
   function playTap(step = 1) {
     if (!isEnabled) return;
